@@ -1,6 +1,7 @@
 import { Box, useTheme } from "@mui/material";
 import { BarDatum, ResponsiveBar } from "@nivo/bar";
 import { tokens } from "../../../assets/theme";
+import { formatCurrency } from "../../../config/account";
 import { portfolioOverviewData } from "../data/investments";
 
 const MyResponsiveBar = ({ data }: { data: BarDatum[] }) => {
@@ -16,7 +17,7 @@ const MyResponsiveBar = ({ data }: { data: BarDatum[] }) => {
       padding={0.3}
       valueScale={{ type: "linear" }}
       indexScale={{ type: "band", round: true }}
-      valueFormat=" =-$0,~"
+      valueFormat={(value) => formatCurrency(Number(value))}
       colors={`${colors.blueAccent[400]}`}
       borderColor={{
         from: "color",
@@ -73,9 +74,9 @@ const MyResponsiveBar = ({ data }: { data: BarDatum[] }) => {
       }}
       legends={[]}
       role="application"
-      ariaLabel="Nivo bar chart demo"
+      ariaLabel="Bar chart"
       barAriaLabel={(e) =>
-        e.id + ": " + e.formattedValue + " in country: " + e.indexValue
+        e.id + ": " + e.formattedValue + " for " + e.indexValue
       }
     />
   );

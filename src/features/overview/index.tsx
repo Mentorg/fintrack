@@ -13,6 +13,7 @@ import DebtOverview from "../debt/components/DebtOverview";
 import PersonalFinancesCard from "./components/PersonalFinanceCard";
 import SpendingBreakdown from "../reports/components/SpendingBreakdown";
 import { tokens } from "../../assets/theme";
+import { brand } from "../../config/account";
 
 export default function Overview() {
   const theme = useTheme();
@@ -24,7 +25,7 @@ export default function Overview() {
         <Box sx={{ paddingBlock: 2, width: "100%" }}>
           <Typography variant="h1">Overview</Typography>
           <Typography variant="h6">
-            A snapshot of your financial health
+            A snapshot of {brand.name}&apos;s financial health
           </Typography>
         </Box>
         <Grid container spacing={2} sx={{ width: "100%" }}>

@@ -15,6 +15,7 @@ import {
 import { tokens } from "../assets/theme";
 import SidebarContext from "../context/SidebarContext";
 import Logo from "../assets/logo.svg";
+import { brand } from "../config/account";
 import MenuLink from "../components/MenuLink";
 
 export default function Sidebar() {
@@ -97,9 +98,13 @@ export default function Sidebar() {
                     flexDirection: "row",
                   }}
                 >
-                  <Avatar src={Logo} sx={{ height: 25, width: 25 }} />
+                  <Avatar
+                    alt={brand.name}
+                    src={Logo}
+                    sx={{ height: 28, width: 28 }}
+                  />
                   <Typography variant="h3" color={colors.grey[100]} ml={1}>
-                    FinTrack
+                    {brand.name}
                   </Typography>
                 </Box>
                 <IconButton onClick={() => setIsCollapsed(!isCollapsed)}>

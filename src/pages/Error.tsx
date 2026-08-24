@@ -1,4 +1,5 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Link, Typography } from "@mui/material";
+import { brand } from "../config/account";
 
 export default function Error() {
 
@@ -11,6 +12,9 @@ export default function Error() {
       <Typography variant="h6" fontWeight={400} textAlign="center">
         It may have been removed, had its name changed, or the address may be incorrect.
       </Typography>
+      <Link href="#/" mt={2} underline="hover">
+        <Typography variant="h5">Back to {brand.product}</Typography>
+      </Link>
     </Box>
   )
 }

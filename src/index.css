@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap');
+/* Studio Calanque type pairing: Fraunces for headings, Hanken Grotesk for everything else. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap');
 
 * {
   margin: 0;
@@ -30,17 +31,17 @@ main {
 }
 
 ::-webkit-scrollbar-track {
-  background: #e0e0e0;
+  background: #e2dccf;
   border-radius: 20px;
 }
 
 ::-webkit-scrollbar-thumb {
   border-radius: 20px;
-  background: #888;
+  background: #249ca0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #1b7578;
 }
 
 a {

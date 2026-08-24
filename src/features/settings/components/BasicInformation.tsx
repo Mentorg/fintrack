@@ -1,7 +1,8 @@
 import { Avatar, Box, Button, Typography, useTheme } from "@mui/material";
 import { Edit } from "@mui/icons-material";
-import userImage from "../../../assets/user.png";
+import avatarImage from "../../../assets/avatar.svg";
 import { tokens } from "../../../assets/theme";
+import { profile } from "../../../config/account";
 
 const BasicInformation = () => {
   const theme = useTheme();
@@ -19,8 +20,8 @@ const BasicInformation = () => {
       >
         <Box>
           <Avatar
-            alt="User Picture"
-            src={userImage}
+            alt={profile.displayName}
+            src={avatarImage}
             sx={{ height: 90, width: 90 }}
           />
         </Box>
@@ -32,12 +33,12 @@ const BasicInformation = () => {
             justifyContent: "center",
           }}
         >
-          <Typography variant="h3">John Smith</Typography>
+          <Typography variant="h3">{profile.displayName}</Typography>
           <Typography variant="h5" color={colors.grey[100]}>
-            Lawyer
+            {profile.role}
           </Typography>
           <Typography variant="h6" color={colors.grey[100]}>
-            New York, USA
+            {profile.location}
           </Typography>
         </Box>
         <Box sx={{ ml: "auto" }}>

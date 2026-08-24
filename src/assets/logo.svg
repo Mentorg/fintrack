@@ -1,3 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="27.692" height="30" viewBox="0 0 27.692 30">
-  <path id="Icon_ionic-md-flower" data-name="Icon ionic-md-flower" d="M29.1,18.375A5.339,5.339,0,0,0,26.784,8.192a5.431,5.431,0,0,0-3.072.945l.043-.4a5.409,5.409,0,0,0-10.817,0l.043.4a5.369,5.369,0,1,0-5.387,9.238A5.339,5.339,0,0,0,9.909,28.558a5.431,5.431,0,0,0,3.072-.945l-.043.4a5.409,5.409,0,0,0,10.817,0l-.043-.4A5.369,5.369,0,1,0,29.1,18.375ZM18.346,23.733a5.358,5.358,0,1,1,5.409-5.358A5.386,5.386,0,0,1,18.346,23.733Z" transform="translate(-4.5 -3.375)" fill="#512b81"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Studio Calanque">
+  <title>Studio Calanque</title>
+  <defs>
+    <clipPath id="calanque-clip">
+      <circle cx="16" cy="16" r="16" />
+    </clipPath>
+    <linearGradient id="calanque-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#57cfd3" />
+      <stop offset="1" stop-color="#1b7578" />
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#calanque-clip)">
+    <rect width="32" height="32" fill="#0b2333" />
+    <circle cx="16" cy="9" r="2.8" fill="#f0d3a8" />
+    <rect y="17" width="32" height="15" fill="url(#calanque-water)" />
+    <path d="M0 32V16l5-4 4 6 1.5 14Z" fill="#e8dfcc" />
+    <path d="M32 32V17l-5-4-4 6-1.5 13Z" fill="#cdbfa4" />
+    <path d="M12 23q2-1.6 4 0t4 0" fill="none" stroke="#d5f3f4" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+    <path d="M12 27q2-1.6 4 0t4 0" fill="none" stroke="#d5f3f4" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+  </g>
 </svg>

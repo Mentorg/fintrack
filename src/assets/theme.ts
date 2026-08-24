@@ -1,123 +1,155 @@
 import { createContext, useState, useMemo, useCallback } from "react";
 import { createTheme } from "@mui/material/styles";
 
+/**
+ * Studio Calanque palette.
+ *
+ * Drawn from the calanques themselves: deep sea navy, turquoise water,
+ * limestone cliffs, pine green and a terracotta sunset.
+ */
 export const tokens = (mode: "dark" | "light") => ({
   ...(mode === "dark"
     ? {
         grey: {
-          100: "#e0e0e0",
-          200: "#c2c2c2",
-          300: "#a3a3a3",
-          400: "#858585",
-          500: "#666666",
-          600: "#525252",
-          700: "#3d3d3d",
-          800: "#292929",
-          900: "#141414",
+          100: "#e6e3dd",
+          200: "#c9c5bc",
+          300: "#aaa69c",
+          400: "#8b877d",
+          500: "#6d695f",
+          600: "#57534b",
+          700: "#413e38",
+          800: "#2b2926",
+          900: "#161513",
         },
+        // Deep sea — page and surface colours.
         primary: {
-          100: "#d0d1d5",
-          200: "#a1a4ab",
-          300: "#727681",
-          400: "#362842",
-          500: "#201134",
-          600: "#101624",
-          700: "#0c101b",
-          800: "#080b12",
-          900: "#040509",
+          100: "#d3dee4",
+          200: "#a7bdc9",
+          300: "#7b9cae",
+          400: "#123448",
+          500: "#0b2333",
+          600: "#091b28",
+          700: "#07141e",
+          800: "#040d14",
+          900: "#02070a",
         },
+        // Pine green — positive figures, secondary actions.
         greenAccent: {
-          100: "#dbf5ee",
-          200: "#b7ebde",
-          300: "#94e2cd",
-          400: "#70d8bd",
-          500: "#4cceac",
-          600: "#3da58a",
-          700: "#2e7c67",
-          800: "#1e5245",
-          900: "#0f2922",
+          100: "#d7f0e7",
+          200: "#afe1cf",
+          300: "#86d3b7",
+          400: "#5ec49f",
+          500: "#36b587",
+          600: "#2b916c",
+          700: "#206d51",
+          800: "#164836",
+          900: "#0b241b",
         },
+        // Terracotta — warnings and negative figures.
         redAccent: {
-          100: "#f8dcdb",
-          200: "#f1b9b7",
-          300: "#e99592",
-          400: "#e2726e",
-          500: "#db4f4a",
-          600: "#af3f3b",
-          700: "#832f2c",
-          800: "#58201e",
-          900: "#2c100f",
+          100: "#f6e0d8",
+          200: "#edc1b1",
+          300: "#e3a28b",
+          400: "#da8364",
+          500: "#d1643d",
+          600: "#a75031",
+          700: "#7d3c25",
+          800: "#542818",
+          900: "#2a140c",
         },
+        // Turquoise water — highlights, links, active navigation.
         blueAccent: {
-          100: "#dcd5e6",
-          200: "#b9aacd",
-          300: "#9780b3",
-          400: "#74559a",
-          500: "#512b81",
-          600: "#412267",
-          700: "#311a4d",
-          800: "#201134",
-          900: "#10091a"
+          100: "#d5f3f4",
+          200: "#abe7e9",
+          300: "#81dbde",
+          400: "#57cfd3",
+          500: "#2dc3c8",
+          600: "#249ca0",
+          700: "#1b7578",
+          800: "#124e50",
+          900: "#092728",
         },
       }
     : {
         grey: {
-          100: "#141414",
-          200: "#292929",
-          300: "#3d3d3d",
-          400: "#525252",
-          500: "#666666",
-          600: "#858585",
-          700: "#a3a3a3",
-          800: "#c2c2c2",
-          900: "#e0e0e0",
+          100: "#161513",
+          200: "#2b2926",
+          300: "#413e38",
+          400: "#57534b",
+          500: "#6d695f",
+          600: "#8b877d",
+          700: "#aaa69c",
+          800: "#c9c5bc",
+          900: "#e6e3dd",
         },
+        // Limestone — surfaces sit on a warm off-white page.
         primary: {
-          100: "#040509",
-          200: "#080b12",
-          300: "#0c101b",
-          400: "#f2f0f0",
-          500: "#d0d1d5",
-          600: "#434957",
-          700: "#727681",
-          800: "#a1a4ab",
-          900: "#141b2d",
+          100: "#0b2333",
+          200: "#123448",
+          300: "#1a465f",
+          400: "#faf7f1",
+          500: "#e2dccf",
+          600: "#43555f",
+          700: "#72808a",
+          800: "#a1abb2",
+          900: "#0b2333",
         },
         greenAccent: {
-          100: "#0f2922",
-          200: "#1e5245",
-          300: "#2e7c67",
-          400: "#3da58a",
-          500: "#4cceac",
-          600: "#70d8bd",
-          700: "#94e2cd",
-          800: "#b7ebde",
-          900: "#dbf5ee",
+          100: "#0b241b",
+          200: "#164836",
+          300: "#206d51",
+          400: "#2b916c",
+          500: "#36b587",
+          600: "#5ec49f",
+          700: "#86d3b7",
+          800: "#afe1cf",
+          900: "#d7f0e7",
         },
         redAccent: {
-          100: "#2c100f",
-          200: "#58201e",
-          300: "#832f2c",
-          400: "#af3f3b",
-          500: "#db4f4a",
-          600: "#e2726e",
-          700: "#e99592",
-          800: "#f1b9b7",
-          900: "#f8dcdb",
+          100: "#2a140c",
+          200: "#542818",
+          300: "#7d3c25",
+          400: "#a75031",
+          500: "#d1643d",
+          600: "#da8364",
+          700: "#e3a28b",
+          800: "#edc1b1",
+          900: "#f6e0d8",
         },
         blueAccent: {
-          100: "#151632",
-          200: "#2a2d64",
-          300: "#3e4396",
-          400: "#535ac8",
-          500: "#6870fa",
-          600: "#868dfb",
-          700: "#a4a9fc",
-          800: "#c3c6fd",
-          900: "#e1e2fe",
+          100: "#092728",
+          200: "#124e50",
+          300: "#1b7578",
+          400: "#249ca0",
+          500: "#2dc3c8",
+          600: "#57cfd3",
+          700: "#81dbde",
+          800: "#abe7e9",
+          900: "#d5f3f4",
         },
       }),
 });
+
+/**
+ * Categorical series colours for charts, in the order they should be used.
+ * Chosen to stay legible on both the limestone and the deep-sea surfaces.
+ */
+export const chartPalette = [
+  "#2dc3c8", // turquoise water
+  "#36b587", // pine
+  "#d1643d", // terracotta
+  "#e0b877", // sand
+  "#1b7578", // deep teal
+  "#7b9cae", // sea slate
+];
+
+/** Body copy and figures. */
+const body = ["Hanken Grotesk", "Helvetica Neue", "Arial", "sans-serif"].join(
+  ","
+);
+
+/** Display face used for page and section headings. */
+const display = ["Fraunces", "Georgia", "serif"].join(",");
 
 export const themeSettings = (mode: "dark" | "light") => {
   const colors = tokens(mode);
@@ -142,6 +174,15 @@ export const themeSettings = (mode: "dark" | "light") => {
             secondary: {
               main: colors.greenAccent[500],
             },
+            success: {
+              main: colors.greenAccent[500],
+            },
+            error: {
+              main: colors.redAccent[500],
+            },
+            info: {
+              main: colors.blueAccent[400],
+            },
             neutral: {
               dark: colors.grey[700],
               main: colors.grey[500],
@@ -158,21 +199,31 @@ export const themeSettings = (mode: "dark" | "light") => {
             secondary: {
               main: colors.greenAccent[500],
             },
+            success: {
+              main: colors.greenAccent[400],
+            },
+            error: {
+              main: colors.redAccent[500],
+            },
+            info: {
+              main: colors.blueAccent[300],
+            },
             neutral: {
               dark: colors.grey[700],
               main: colors.grey[500],
               light: colors.grey[100],
             },
             background: {
-              default: "#fcfcfc",
+              default: "#f1ece3",
             },
           }),
     },
     typography: {
-      fontFamily: ["Hanken Grotesk", "sans-serif"].join(","),
+      fontFamily: body,
       fontSize: 12,
       h1: {
-        fontFamily: ["Hanken Grotesk", "sans-serif"].join(","),
+        fontFamily: display,
+        fontWeight: 600,
         fontSize: 40,
         "@media (max-width:1399.98px)": {
           fontSize: 40,
@@ -191,11 +242,13 @@ export const themeSettings = (mode: "dark" | "light") => {
         },
       },
       h2: {
-        fontFamily: ["Hanken Grotesk", "sans-serif"].join(","),
+        fontFamily: display,
+        fontWeight: 600,
         fontSize: 32,
       },
       h3: {
-        fontFamily: ["Hanken Grotesk", "sans-serif"].join(","),
+        fontFamily: display,
+        fontWeight: 600,
         fontSize: 24,
         "@media (max-width:1399.98px)": {
           fontSize: 24,
@@ -214,7 +267,7 @@ export const themeSettings = (mode: "dark" | "light") => {
         },
       },
       h4: {
-        fontFamily: ["Hanken Grotesk", "sans-serif"].join(","),
+        fontFamily: body,
         fontSize: 20,
         "@media (max-width:1399.98px)": {
           fontSize: 20,
@@ -233,7 +286,7 @@ export const themeSettings = (mode: "dark" | "light") => {
         },
       },
       h5: {
-        fontFamily: ["Hanken Grotesk", "sans-serif"].join(","),
+        fontFamily: body,
         fontSize: 16,
         "@media (max-width:1399.98px)": {
           fontSize: 16,
@@ -252,7 +305,7 @@ export const themeSettings = (mode: "dark" | "light") => {
         },
       },
       h6: {
-        fontFamily: ["Hanken Grotesk", "sans-serif"].join(","),
+        fontFamily: body,
         fontSize: 14,
         "@media (max-width:1399.98px)": {
           fontSize: 14,

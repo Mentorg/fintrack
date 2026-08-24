@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Studio Calanque">
+  <title>Studio Calanque</title>
+  <defs>
+    <linearGradient id="calanque-monogram" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2dc3c8" />
+      <stop offset="1" stop-color="#0b2333" />
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="48" fill="url(#calanque-monogram)" />
+  <text x="48" y="49" fill="#f7f2e8" font-family="'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="600" letter-spacing="1" text-anchor="middle" dominant-baseline="central">SC</text>
+</svg>

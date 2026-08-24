@@ -21,8 +21,9 @@ import PersonAddOutlinedIcon from "@mui/icons-material/PersonAddOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
 
-import userImage from "../assets/user.png";
+import avatarImage from "../assets/avatar.svg";
 import { ColorModeContext, tokens } from "../assets/theme";
+import { profile } from "../config/account";
 
 export default function UserMenu() {
   const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
@@ -53,11 +54,15 @@ export default function UserMenu() {
         color={colors.primary[100]}
         sx={{ display: { xs: "none", sm: "none", md: "flex" } }}
       >
-        John Smith
+        {profile.displayName}
       </Typography>
-      <Tooltip title="">
-        <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-          <Avatar alt="Remy Sharp" src={userImage} />
+      <Tooltip title={profile.displayName}>
+        <IconButton
+          aria-label={`Open the ${profile.displayName} account menu`}
+          onClick={handleOpenUserMenu}
+          sx={{ p: 0 }}
+        >
+          <Avatar alt={profile.displayName} src={avatarImage} />
         </IconButton>
       </Tooltip>
       <Menu

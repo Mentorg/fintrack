@@ -1,6 +1,6 @@
 import { useTheme } from "@mui/material";
 import { ResponsiveLine } from "@nivo/line";
-import { tokens } from "../../../assets/theme";
+import { chartPalette, tokens } from "../../../assets/theme";
 
 interface NetWorthOverviewChartProps {
   id: string;
@@ -67,7 +67,7 @@ export const NetWorthOverviewChart = ({ data }: { data: NetWorthOverviewChartPro
           },
         },
       }}
-      colors={colors.primary[100]}
+      colors={chartPalette}
       pointSize={10}
       pointColor={{ theme: "background" }}
       pointBorderWidth={2}

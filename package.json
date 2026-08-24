@@ -1,8 +1,9 @@
 {
-  "homepage": "https://Mentorg.github.io/fintrack",
-  "name": "fintrack",
+  "homepage": "https://gaelnap.github.io/fintrack",
+  "name": "studio-calanque-finance",
+  "description": "Studio Calanque Finance \u2014 a personal finance workspace for Studio Calanque.",
   "private": false,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
